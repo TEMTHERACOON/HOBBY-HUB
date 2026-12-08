@@ -1,0 +1,1622 @@
+:root{
+    --white: #ffffff;
+    --pink: #ff76ce;
+    --pink-shadow: #ab1958;
+    --yellow: #ffd268;
+    --yellow-shadow: #ac6d06;
+    --mint: #86ccca;
+    --mint-shadow: #274467;
+    --muted: #6a7bb4;
+    --mute-shadow: #21283f8d;
+    --black: #1b1301;
+}
+
+body{
+    background-color: var(--white);
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+    margin: 0;
+}
+
+h1{
+  font-family: "Archivo Black", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+p, li{
+    font-family: "Montserrat", sans-serif;
+    font-weight: 480;
+}
+
+/*NAVIGATION*/
+.site-nav{
+    background-color: var(--white);
+    align-items: center;
+    box-shadow: 0 4px 18px rgba(128, 88, 39, 0.12);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    height: 80px;
+    padding: 9px clamp(13px, 2vw, 61px);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.nav-links{
+    align-items: center;
+    display: flex;
+    gap: 8px;
+}
+
+.nav-link:nth-child(even){
+    color: var(--pink);
+}
+.nav-link:nth-child(odd){
+    color: var(--mint);
+}
+
+.nav-link,
+.start-button{
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 11px 15px;
+    text-decoration: none;
+    transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.nav-link:hover{
+   color: var(--white);
+}
+
+.nav-link:nth-child(even):hover{
+    background-color: var(--pink);
+}
+.nav-link:nth-child(odd):hover{
+    background-color: var(--mint);
+}
+
+.logo{
+    justify-self: center;
+    width: 45px;
+}
+
+.logo img{
+    display: block;
+    height: auto;
+    width: 100%;
+}
+
+.site-footer{
+    align-items: center;
+    background-color: var(--yellow);
+    box-sizing: border-box;
+    color: var(--white);
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 50px;
+    padding: 6px clamp(12px, 4vw, 48px);
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+
+.footer-brand{
+    align-items: center;
+    display: flex;
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(0.65rem, 1.1vw, 0.9rem);
+    font-weight: 400;
+    gap: 8px;
+    justify-self: center;
+    letter-spacing: 0.04em;
+}
+
+.footer-brand img{
+    display: block;
+    filter: brightness(0) invert(1);
+    height: auto;
+    width: 24px;
+}
+
+.start-button{
+    font-family: "Archivo Black", sans-serif;
+    width: 120px;
+    background-color: var(--yellow);
+    color: var(--white);
+    justify-self: end;
+    text-align: center;
+    font-size: 20px;
+}
+
+.start-button:hover{
+    background-color: var(--pink);
+    transform: translateY(-1px);
+}
+
+.site-nav a:focus-visible{
+    outline: 3px solid #302437;
+    outline-offset: 3px;
+}
+
+#about-us,
+#offers{
+    scroll-margin-top: 100px;
+}
+
+@media (max-width: 600px){
+    .site-nav{
+        column-gap: 12px;
+        height: 90px;
+        grid-template-columns: 2fr auto;
+        padding: 10px 16px;
+    }
+
+    .logo{
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        width: 20px;
+    }
+
+    .start-button{
+        grid-column: 2;
+        grid-row: 1;
+        width: clamp(84px, 24vw, 110px);
+        font-size: clamp(0.85rem, 4vw, 1.25rem);
+        box-sizing: border-box;
+    }
+
+    .nav-links{
+        border-top: 1px solid var(--yellow);
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-content: center;
+        margin-top: 10px;
+        padding-top: 8px;
+    }
+
+    .site-footer{
+        padding: 6px 12px;
+    }
+
+    .nav-link,
+    .start-button{
+        font-size: 0.7rem;
+        padding: 9px 11px;
+    }
+}
+
+/*HOME-GALLERY*/
+.home-gallery{
+  width: min(1400px, calc(100% - 32px));
+  margin: 0 auto;
+  display: grid;
+  grid-gap: 20px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(2, clamp(140px, 13vw, 220px));
+  grid-template-areas:
+    "title1 title1 title1 origami sculpt"
+    "embroidery guitar crochet title2 title2";
+  grid-auto-flow: dense;
+  transition: ease-in-out 0.1s;
+}
+
+.home-gallery{
+    margin-top: 5%;
+}
+
+.title-stretch{
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(64px, 15vw, 210px);
+    letter-spacing: clamp(-15px, -0.6vw, 5px);
+    line-height: 1;
+}
+
+.title_1{
+  grid-area: title1;
+  color: var(--pink);
+  text-align: left;
+  text-shadow: 1px 1px 1px var(--pink-shadow);
+}
+
+.title_2{
+  grid-area: title2;
+  justify-self: end;
+  color: var(--mint);
+  text-align: right;
+  text-shadow: 1px 1px 1px var(--mint-shadow);
+  translate: 0;
+}
+
+.gallery_item{
+  min-width: 0;
+  min-height: 0;
+}
+
+.gallery_2{
+  grid-area: origami;
+}
+
+.gallery_3{
+  grid-area: sculpt;
+}
+
+.gallery_4{
+  grid-area: embroidery;
+}
+
+.gallery_5{
+  grid-area: guitar;
+}
+
+.gallery_6{
+  grid-area: crochet;
+}
+
+.home-gallery img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-sizing: border-box;
+  border-radius: 20px;
+  border: 5px solid var(--white);
+  transition: scale ease-in 0.5s;
+  box-shadow: 0 0.5px 1px var(--muted);
+}
+
+/* div{
+    border: red solid 5px;
+} */
+
+@keyframes fadeIn {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.9;
+  }
+}
+
+
+
+.gallery_item:hover{
+    animation: fadeIn 0.1s ease-in forwards;
+    z-index: 998;
+    scale: 1.1;
+}
+
+@media (max-width: 760px){
+  .section-container{
+    grid-template-columns: 1fr;
+    gap: 12px;
+    width: calc(100% - 32px);
+    padding: 28px 0;
+  }
+
+  .content-title{
+    width: 100%;
+    text-align: left;
+  }
+
+  .content-title::after{
+    display: none;
+  }
+
+  .content-desc{
+    width: 100%;
+  }
+
+  .content-desc ul{
+    padding-left: 20px;
+  }
+
+  .white-bg-title{
+    font-size: clamp(28px, 8vw, 50px);
+  }
+
+  .scroll{
+    width: calc(100% - 32px);
+  }
+
+  .scroll-content{
+    flex: 0 0 clamp(140px, 42vw, 200px);
+    width: clamp(140px, 42vw, 200px);
+    height: clamp(140px, 42vw, 200px);
+  }
+}
+
+@media (max-width: 980px){
+  .home-gallery{
+    width: calc(100% - 24px);
+    grid-gap: clamp(8px, 1.5vw, 20px);
+    grid-template-rows: repeat(2, clamp(100px, 16vw, 160px));
+  }
+
+  .title-stretch{
+    font-size: clamp(56px, 14vw, 137px);
+    letter-spacing: -0.075em;
+  }
+
+  .moving-text-container{
+    height: 140px;
+  }
+
+  .section-container{
+    width: calc(100% - 32px);
+    gap: clamp(24px, 5vw, 80px);
+  }
+
+  .content-title{
+    font-size: clamp(28px, 5vw, 50px);
+    line-height: 1.25;
+    letter-spacing: -0.08em;
+  }
+
+  .content-title::after{
+    translate: 20px;
+  }
+
+  .content-desc{
+    font-size: clamp(14px, 2vw, 20px);
+  }
+}
+
+@media (max-width: 760px){
+  .home-gallery{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto repeat(3, clamp(120px, 38vw, 220px));
+    row-gap: clamp(4px, 1vw, 8px);
+    grid-template-areas:
+      "title1 title2"
+      "origami sculpt"
+      "embroidery guitar"
+      "crochet crochet";
+  }
+
+  .title_1{
+    justify-self: end;
+    text-align: center;
+  }
+
+  .title_2{
+    justify-self: start;
+    text-align: center;
+  }
+
+  .title-stretch{
+    font-size: clamp(44px, 12vw, 88px);
+    letter-spacing: -0.08em;
+  }
+
+  .home-gallery img{
+    border: 3px solid var(--white);
+    border-radius: 18px;
+  }
+
+  .gallery_item:hover{
+    animation: none;
+    scale: 1;
+  }
+
+  .section-container{
+    grid-template-columns: 1fr;
+    gap: 12px;
+    width: calc(100% - 32px);
+    padding: 28px 0;
+  }
+
+  .content-title{
+    width: 100%;
+    text-align: left;
+  }
+
+  .content-title::after{
+    display: none;
+  }
+
+  .content-desc{
+    width: 100%;
+  }
+
+  .content-desc ul{
+    padding-left: 20px;
+  }
+
+  .white-bg-title{
+    font-size: clamp(28px, 8vw, 50px);
+  }
+
+  .scroll{
+    width: calc(100% - 32px);
+  }
+
+  .scroll-content{
+    flex: 0 0 clamp(140px, 42vw, 200px);
+    width: clamp(140px, 42vw, 200px);
+    height: clamp(140px, 42vw, 200px);
+  }
+}
+
+@media (max-width: 480px){
+  .home-gallery{
+    grid-template-rows: auto repeat(3, clamp(104px, 39vw, 175px));
+    grid-template-areas:
+      "title1 title2"
+      "origami sculpt"
+      "embroidery guitar"
+      "crochet crochet";
+  }
+
+  .title-stretch{
+    font-size: clamp(40px, 11vw, 56px);
+  }
+}
+
+/*MOVING TEXT*/
+.moving-text-container{
+    margin-top: 20px;
+    margin-bottom: 50px;
+    display: flex;
+    align-items: center;
+    height: 180px;
+    overflow: hidden;
+    color: var(--muted);
+}
+
+.moving-text-content{
+    white-space: nowrap;
+    margin: auto;
+}
+
+.moving-text-content div{
+    display: flex;
+    gap: 2em;
+}
+
+.moving-text-content p{
+    margin-bottom: 0;
+    line-height: 10px;
+}
+
+.move-left{
+    animation: moveleft 95s infinite linear;
+}
+
+@keyframes moveleft{
+    0%{
+        transform: translateX(100%);
+    }
+    50%{
+        transform: translateX(-100%);
+    }
+    100%{
+        transform: translateX(100%);
+    }
+}
+
+.content:nth-child(3){
+    animation: moveleft 90s infinite linear;
+}
+
+.move-right{
+    animation: moveright 80s infinite linear;
+}
+
+@keyframes moveright{
+    0%{
+        transform: translateX(-100%);
+    }
+    50%{
+        transform: translateX(100%);
+    }
+    100%{
+        transform: translateX(-100%);
+    }
+}
+
+/*YELLOW SECTION*/
+
+.yellow-section{
+    color: var(--white);
+    background-color: var(--yellow);  
+    margin-bottom: 80px; 
+}
+
+.section-container{
+    width: min(1400px, 100%);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 80px;
+    align-items: center;
+    justify-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.content-title{
+    position: relative;
+    font-size:45px;
+    text-align: end;
+    line-height: 150px;
+    letter-spacing: -5px;
+    text-shadow: 2px 2px 2px var(--yellow-shadow);
+}
+
+.yellow-section .content-title{
+    text-shadow: 2px 2px 2px var(--black);
+}
+
+.content-title::after{
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -10px;
+    background-color: white;
+    height: 102%;
+    width: 5px;
+    translate: 50px;
+}
+
+.content-desc{
+    text-shadow: none;
+    font-weight: 600;
+    font-size: 20px;
+    text-align: left;
+    padding-right: 43px;
+    text-shadow: 1px 1px 2px var(--black);
+}
+
+/*WHITE SECTION*/
+
+.white-bg-title{
+    color: var(--pink);
+    text-shadow: 1px 1px 1px var(--pink-shadow);
+    font-size: 50px;
+    margin-left: 20px;
+}
+/*SCROLL SECTION*/
+
+
+
+.scroll{
+    margin: 20px auto;
+    padding: 15px;
+    width: 90%;
+    max-width: 1200px;
+    overflow: auto;
+    white-space: nowrap;
+    display: flex;
+    gap: 10px;
+}
+
+.scroll-content{
+    display: flex;
+    flex-direction: column;
+    font-family: "Archivo Black", sans-serif;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: var(--mint);
+    font-size: 16px;
+    width: 200px;
+    height: 200px;
+    color: var(--white);
+    transition: ease-in-out 0.2s;
+    text-shadow: 1px 1px 1px  var(--mint-shadow);
+}
+
+.scroll a.scroll-content{
+    text-decoration: none;
+}
+
+.scroll a.scroll-content:focus-visible{
+    outline: 3px solid var(--mint-shadow);
+    outline-offset: 4px;
+}
+
+.scroll-content:hover{
+    text-shadow: 1px 1px 2px  var(--mint-shadow);
+    scale: 1.05;
+    background-repeat: no-repeat;
+    background-size: cover;
+    
+}
+
+.sc-1:hover{
+    background-image: url("ASSETS-HOMEPAGE/crochet.jpg");  
+}
+.sc-2:hover{
+    background-image: url("ASSETS-HOMEPAGE/guitar.jpg");
+}
+
+.index-video-section{
+    padding: clamp(24px, 5vw, 64px) 16px;
+}
+
+.index-video-slot{
+    width: min(900px, 100%);
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+    border: 2px dashed rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.08);
+    box-sizing: border-box;
+}
+
+.index-profile-section{
+    padding: clamp(24px, 5vw, 64px) 16px;
+}
+
+.index-profile-grid{
+    width: min(1200px, 100%);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 24px);
+    margin: 0 auto;
+}
+
+.fir-image-figure{
+    min-width: 0;
+    min-height: 132px;
+    margin: 0;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 20px;
+    background: var(--white);
+    box-shadow: 0 4px 14px rgba(27, 19, 1, 0.08);
+    box-sizing: border-box;
+}
+
+.fir-imageover{
+    position: relative;
+    display: flex;
+    flex: 0 0 80px;
+}
+
+.fir-clickcircle,
+.fir-imageover-color{
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+.fir-author-image{
+    display: grid;
+    place-items: center;
+    background: var(--mint);
+    color: var(--white);
+    font-family: "Archivo Black", sans-serif;
+    font-size: 1.8rem;
+}
+
+.fir-profile-photo{
+    object-fit: cover;
+}
+
+.fir-imageover-color{
+    position: absolute;
+    inset: 0;
+    background: rgba(85, 172, 238, 0.18);
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.fir-image-figure:hover .fir-imageover-color{
+    opacity: 1;
+}
+
+.fir-image-figure figcaption{
+    min-width: 0;
+}
+
+.fig-author-figure-title{
+    overflow-wrap: anywhere;
+    color: var(--muted);
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    margin-top: 3px;
+}
+
+.fig-author-figure-title:first-child{
+    color: var(--black);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.index-profile-grid .fir-image-figure:nth-child(odd) .fig-author-figure-title:first-child{
+    color: var(--pink);
+    text-shadow: 1px 1px 1px var(--pink-shadow);
+}
+
+.index-profile-grid .fir-image-figure:nth-child(even) .fig-author-figure-title:first-child{
+    color: var(--mint);
+    text-shadow: 1px 1px 1px var(--mint-shadow);
+}
+
+@media (max-width: 760px){
+    .index-profile-grid{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px){
+    .index-profile-grid{
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.white-section.content-title{
+    font-size:20px;
+    color: var(--pink);
+}
+
+@media (max-width: 980px){
+    .section-container{
+        width: calc(100% - 32px);
+        gap: clamp(24px, 5vw, 80px);
+    }
+
+    .content-title{
+        font-size: clamp(24px, 5vw, 50px);
+        line-height: 1.15;
+        letter-spacing: -0.08em;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .content-title::after{
+        translate: 20px;
+    }
+
+    .content-desc{
+        font-size: clamp(14px, 2vw, 20px);
+    }
+}
+
+@media (max-width: 760px){
+    .section-container{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 28px 0;
+    }
+
+    .content-title{
+        width: 100%;
+        text-align: left;
+        font-size: clamp(24px, 7vw, 50px);
+    }
+
+    .content-title::after{
+        display: none;
+    }
+
+    .content-desc{
+        width: 100%;
+    }
+
+    .content-desc ul{
+        padding-left: 20px;
+    }
+}
+
+
+/*HOBBY-PAGE*/
+
+.hobby-page-gallery{
+  width: calc(100% - 32px);
+  max-width: 1400px;
+  height: auto;
+  margin: 90px auto 50px;
+  display: grid;
+  gap: 5px;
+  justify-content: center;
+  grid-template-columns: 300px 500px 300px;
+  grid-auto-rows: 100px 130px 130px 100px;
+  grid-auto-flow: dense;
+  transition: ease-in-out 0.1s;
+}
+
+.hobby-section{
+    scroll-margin-top: 100px;
+}
+
+.title{
+    font-family: "Archivo Black", sans-serif;
+    font-size: 120px;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    justify-self: center;
+    text-align: center;
+    translate: 0px -10px;
+}
+
+.pink{
+    color: var(--pink);
+    text-shadow: 1px 1px 1px var(--pink-shadow);
+}
+
+.mint{
+    color: var(--mint);
+    font-size: 200px;
+    text-shadow: 1px 1px 1px var(--mint-shadow);
+    translate: 0px -20px;
+
+}
+
+
+
+.hobby-gallery-item img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 5px solid var(--white);
+  border-radius: 20px;
+  box-sizing: border-box;
+  transition: scale ease-in 0.5s;
+}
+
+.vertical-stretch{
+  grid-row: span 2;
+}
+
+@media (max-width: 980px){
+  .hobby-page-gallery{
+    grid-auto-rows: clamp(120px, 22vw, 180px);
+  }
+}
+
+@media (max-width: 1142px){
+  .hobby-page-gallery{
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.67fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px){
+  .hobby-page-gallery{
+    width: calc(100% - 32px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hobby-page-gallery .title{
+    font-size: clamp(2.5rem, 12vw, 5rem);
+  }
+
+  .hobby-page-gallery .mint{
+    font-size: clamp(3rem, 16vw, 7rem);
+  }
+}
+
+.hobby-gallery-item img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 5px solid var(--white);
+    transition: scale ease-in 0.5s; 
+    box-shadow: 0 0.1px 1px var(--muted);
+}
+
+.hobby-gallery-item:hover{
+    scale: 1.05;
+    z-index: 998;
+    animation: fadeIn 0.1s ease-in forwards;
+}
+
+.content-title img{
+    box-sizing: border-box;
+    display: block;
+    padding: clamp(0px, 3vw, 50px);
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 60px;
+}
+
+.crochet-video-anchor{
+    display: block;
+    width: min(100%, 210px);
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(27, 19, 1, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.crochet-video-anchor:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(27, 19, 1, 0.24);
+}
+
+.crochet-video-anchor:focus-visible{
+    outline: 3px solid var(--mint-shadow);
+    outline-offset: 4px;
+}
+
+.guitar-video-anchor{
+    display: block;
+    width: min(100%, 720px);
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(27, 19, 1, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.guitar-video-anchor:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(27, 19, 1, 0.24);
+}
+
+.guitar-video-anchor:focus-visible{
+    outline: 3px solid var(--mint-shadow);
+    outline-offset: 4px;
+}
+
+.lesson-video-thumbnail{
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.crochet-video-anchor .lesson-video-thumbnail{
+    aspect-ratio: 9 / 16;
+}
+
+.crochet-video-anchor::before,
+.guitar-video-anchor::before{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 64px;
+    height: 44px;
+    border-radius: 14px;
+    background: rgba(220, 0, 0, 0.9);
+    content: "";
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.crochet-video-anchor::after,
+.guitar-video-anchor::after{
+    position: absolute;
+    top: 50%;
+    left: calc(50% + 2px);
+    z-index: 2;
+    width: 0;
+    height: 0;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+    border-left: 15px solid var(--white);
+    content: "";
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.content-desc h2{
+    font-family: "Archivo Black", sans-serif;
+}
+
+.yellow-section .content-desc h2,
+.yellow-section .content-desc h3{
+    text-shadow: 1px 1px 2px var(--black);
+}
+
+
+.learn-btn{
+    width: 180px;
+    height: 60px;
+    scale: 1.05;
+    border-radius: 999px;
+    background-color: var(--white);
+    text-align: center;
+    box-shadow: 0.5px  0.5px 1px var(--yellow-shadow);
+    transition: scale 180ms ease;
+}
+
+.learn-btn:hover{
+    scale: 1.08;
+}
+
+
+
+
+
+.yellow-btn{
+    color: var(--yellow);
+    margin-left: auto;
+    background-color: var(--white);
+    text-shadow: 0.5px 0.5px 1px var(--yellow-shadow);
+    box-shadow: 0.5px  0.5px 1px var(--yellow-shadow);
+}
+
+.white-btn{
+    margin-right: auto;
+    color: var(--white);
+    background-color: var(--yellow);
+    text-shadow: 0.5px 0.5px 1px var(--yellow-shadow);
+    box-shadow: 0.5px  0.5px 1px var(--muted);
+}
+
+.yellow-btn a{
+    color: var(--yellow);
+}
+
+.white-btn a{
+    color: var(--white);
+}
+
+
+
+
+.learn-btn a{
+    display: block;
+    text-decoration: none;
+    font-family: "Archivo Black", sans-serif;
+    font-size: 25px;
+    line-height: 60px;
+}
+
+.hobby-section .content-title::after{
+    content: none;
+}
+
+.white-section{
+    margin-bottom: 80px; 
+    background-color: var(--white);
+    color: var(--pink);
+}
+
+.white-section .content-desc{
+    padding-left: 43px;
+    padding-right: 0;
+    font-size: clamp(14px, 2vw, 20px);
+    text-align: right;
+    text-shadow: 0.2px 0.2px 1px var(--yellow-shadow);
+}
+.white-section .content-desc h2{
+    color: var(--yellow);
+    -webkit-text-stroke: 0.5px var(--yellow-shadow);
+    
+}
+
+.white-section .content-desc p{
+    color: var(--black);
+    text-shadow: 0.2px 0.2px 1px var(--muted);
+}
+
+.white-section .content-desc h6{
+    color: var(--black);
+    text-shadow: 1px 1px 1px var(--muted);
+    text-align: right;
+}
+
+.white-section .content-title::after{
+    content: none;
+}
+
+/*ROADMAP*/
+
+.roadmap-page-title{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.roadmap-page-title .pink,
+.roadmap-page-title .mint{
+    text-align: center;
+}
+
+.hobby-title{
+    font-family: "Archivo Black", sans-serif;
+    font-size: 120px;
+    align-items: center;
+    margin: 40px;
+    line-height: 0.9;
+}
+
+.pink{
+    color: var(--pink);
+    text-shadow: 1px 1px 1px var(--pink-shadow);
+    text-align: left;
+}
+
+.mint{
+    color: var(--mint);
+    text-shadow: 1px 1px 1px var(--mint-shadow);
+    text-align: right;
+}
+
+/*ROADMAP-CARDS*/
+
+@layer template, demo;
+
+@layer demo {
+  /* Hide radio buttons */
+  input[type="radio"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+  }
+  .cards-container {
+    --base-rotation: 0deg;
+    --full-circle: 360deg;
+    --radius: 40vw;
+    --duration: 200ms;
+
+    --cards-container-size: calc(var(--radius) * 2);
+    --cards-container-padding: 2rem;
+
+    --border-color: transparent;
+
+    --label-offset: calc(var(--radius) * -1 - 1rem);
+    --label-size: 30px;
+    --label-color: var(--pink);
+    --label-color-hover: var(--yellow);
+    --label-line-h: 0;
+    --label-line-h-current: 2rem;
+    --label-dot-size: 10px;
+
+    --title-top: 1.5rem;
+    --title-offset-y: 30px;
+
+    --info-top: 8rem;
+    --info-width: min(70%, 500px);
+    --info-offset-y: 30px;
+
+    box-sizing: content-box;
+    position: relative;
+    margin: 3rem auto 0;
+    width: var(--cards-container-size);
+    height: var(--cards-container-size);
+    padding: var(--cards-container-padding);
+   
+
+    @media (min-width: 800px) {
+        --radius: 30vw;
+        --label-size: 40px;
+        --label-dot-size: 15px;
+        --label-line-h-current: 4rem;
+        --title-top: 4rem;
+        --info-top: 8rem;
+      }
+    }
+    @media (min-width: 1200px) {
+        --label-size: 50px;
+        --border-color: var(--yellow);
+    }
+    
+}
+  .cards {
+    position: absolute;
+    inset: var(--cards-container-padding);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    transition: transform 0.3s ease-in-out var(--duration);
+    list-style: none;
+  }
+
+
+
+  .cards li {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    transform-origin:center;
+    display: grid;
+    place-content: center;
+    transform: rotate(calc(var(--i) * 360deg / var(--items)));
+    pointer-events: none;
+  }
+
+  .cards li > label {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    transform: translateY(var(--label-offset));
+    width: var(--label-size);
+    height: var(--label-size);
+    cursor: pointer;
+    pointer-events: initial;
+    text-align: center;
+    color: var(--mint);
+    font-weight: bold;
+    font-size: clamp(.10rem, 3.5vw + .05rem,1.5rem);
+    transition: var(--duration) ease-in-out;
+
+  }
+  .cards li > label::before{
+      content: '';
+      position: absolute;
+      top: var(--cards-container-padding);
+      left: 50%;
+      translate: -50% 0;
+      width: var(--label-dot-size);
+      height: var(--label-dot-size);
+      aspect-ratio: 50%;
+      border-radius: 50%;
+      background-color: var(--label-color);
+      transition: background-color var(--duration) ease-in-out;
+  }
+
+  .cards li > label::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 5px;
+    width: 2px;
+    height: var(--label-line-h);
+    background-color: var(--yellow);
+    transition: height 300ms ease-in-out var(--label-line-delay,0ms);
+  }
+  .cards li > label:hover{
+    --label-color: var(--label-color-hover);
+  }
+
+  .cards > li > h2,
+  .cards > li > p{
+    position: absolute;
+    left: 50%;
+    max-width: min(500px, calc(100vw - 2rem));
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    text-align: center;
+    transform: translate(-50%, 0);
+    transform-origin: center;
+  }
+  .cards > li > h2{
+    top: var(--title-top);
+    opacity: var(--title-opacity,0);
+    translate: 0 var(--title-offset-y);
+    transition: var(--duration) ease-in-out var(--title-delay,0ms);
+  }
+  .cards > li > p{
+    top: var(--info-top);
+    margin: 0 auto;
+    width: var(--info-width);
+    z-index: 2;
+    font-size: clamp(.8rem, 2.5vw + 0.05rem, .9rem);
+    text-align: center;
+    text-wrap: pretty;
+    opacity: var(--info-opacity,0);
+    translate: 0 var( --info-offset-y);
+    transition: var(--duration) ease-in-out var(--info-delay,0ms);
+  }
+
+
+  li:has(input:checked){
+      --label-opacity: 1;
+      --label-color: var(--label-color-hover);
+      --label-line-h: var(--label-line-h-current);
+      --label-line-delay: calc(var(--duration) * 2);
+
+      --title-opacity: 1;
+      --title-offset-y: 0;
+      --title-delay: calc(var(--duration) * 3);
+
+      --info-opacity: 1;
+      --info-offset-y: 0;
+      --info-delay: calc(var(--duration) * 4);
+      /*outline: 1px dashed red;*/
+  }
+
+
+  .cards:has(input:checked) {
+    transform: rotate(calc(var(--base-rotation) - (var(--index) * var(--full-circle) / var(--items))));
+  }
+  
+  .cards:has(li:nth-child(1)>input:checked) { --index: 0; }
+  .cards:has(li:nth-child(2)>input:checked) { --index: 1; }
+  .cards:has(li:nth-child(3)>input:checked) { --index: 2; }
+  .cards:has(li:nth-child(4)>input:checked) { --index: 3; }
+  .cards:has(li:nth-child(5)>input:checked) { --index: 4; }
+  .cards:has(li:nth-child(6)>input:checked) { --index: 5; }
+  .cards:has(li:nth-child(7)>input:checked) { --index: 6; }
+  .cards:has(li:nth-child(8)>input:checked) { --index: 7; }
+  .cards:has(li:nth-child(9)>input:checked) { --index: 8; }
+  .cards:has(li:nth-child(10)>input:checked) { --index: 9; }
+  .cards:has(li:nth-child(11)>input:checked) { --index: 10; }
+  .cards:has(li:nth-child(12)>input:checked) { --index: 11; }
+  .cards:has(li:nth-child(13)>input:checked) { --index: 12; }
+  .cards:has(li:nth-child(14)>input:checked) { --index: 13; }
+  .cards:has(li:nth-child(15)>input:checked) { --index: 14; }
+  .cards:has(li:nth-child(16)>input:checked) { --index: 15; }
+  .cards:has(li:nth-child(17)>input:checked) { --index: 16; }
+  .cards:has(li:nth-child(18)>input:checked) { --index: 17; }
+  .cards:has(li:nth-child(19)>input:checked) { --index: 18; }
+  .cards:has(li:nth-child(20)>input:checked) { --index: 19; }
+  .cards:has(li:nth-child(21)>input:checked) { --index: 20; }
+  .cards:has(li:nth-child(22)>input:checked) { --index: 21; }
+  .cards:has(li:nth-child(23)>input:checked) { --index: 22; }
+  .cards:has(li:nth-child(24)>input:checked) { --index: 23; }
+  .cards:has(li:nth-child(25)>input:checked) { --index: 24; }
+  .cards:has(li:nth-child(26)>input:checked) { --index: 25; }
+}
+
+/*ROADMAP-TIMELINE*/
+
+.roadmap{
+    width: min(900px, calc(100% - 32px));
+    margin: 3rem auto 5rem;
+}
+
+.roadmap-table{
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--black);
+}
+
+.roadmap-table th,
+.roadmap-table td{
+    padding: 1.1rem 1rem;
+    text-align: center;
+}
+
+.roadmap-table thead th{
+    color: var(--muted);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.roadmap-table tbody tr{
+    border-top: 1px solid rgba(39, 68, 103, 0.18);
+    transition: background-color 160ms ease;
+}
+
+.roadmap-table tbody tr:hover,
+.roadmap-table tbody tr:focus-within{
+    background-color: var(--yellow);
+}
+
+.roadmap-table tbody a{
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.roadmap-table tbody a:focus-visible{
+    outline: 2px solid var(--mint-shadow);
+    outline-offset: 3px;
+}
+
+.roadmap-table tbody th{
+    position: relative;
+    width: 11rem;
+    padding-left: 3rem;
+    background: linear-gradient(var(--mint), var(--mint)) 1.25rem 0 / 2px 100% no-repeat;
+    color: var(--mint-shadow);
+    font-family: "Archivo Black", sans-serif;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.roadmap-table tbody th::before{
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 3px solid var(--white);
+    border-radius: 50%;
+    background-color: var(--pink);
+    box-shadow: 0 0 0 2px var(--mint);
+    content: "";
+    transform: translateY(-50%);
+}
+
+.roadmap-table tbody td{
+    color: var(--muted);
+}
+
+@media (max-width: 600px){
+    .roadmap-table th,
+    .roadmap-table td{
+        padding: 0.9rem 0.5rem;
+    }
+
+    .roadmap-table tbody th{
+        width: 8rem;
+        padding-left: 2rem;
+        background-position: 0.7rem 0;
+        white-space: normal;
+    }
+
+    .roadmap-table tbody th::before{
+        left: 0.2rem;
+    }
+}
+
+/*CHAPTERS*/
+.chapter-title{
+    display: grid;
+    justify-items: center;
+    font-family: "Archivo Black", sans-serif;
+    font-size: clamp(2rem, 8vw, 3.125rem);
+    gap: 0.15em;
+    line-height: 1.1;
+    margin: 40px 16px;
+}
+
+.chapter-title h1,
+.chapter-title h3{
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: center;
+}
+
+.chapter-title p{
+    max-width: min(700px, 100%);
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.chapter-title ~ .hobby-section .section-container{
+    padding-block: clamp(24px, 4vw, 48px);
+    gap: clamp(24px, 4vw, 48px);
+}
+
+.chapter-title ~ .hobby-section{
+    margin-bottom: 48px;
+}
+
+@media (max-width: 760px){
+    .chapter-title ~ .hobby-section .section-container{
+        gap: 12px;
+    }
+}
+
+.chapter-title .pink{
+    color: var(--pink);
+    text-shadow: 1px 1px 1px var(--pink-shadow);
+    
+}
+
+.chapter-title .mint{
+    color: var(--mint);
+    text-shadow: 1px 1px 1px var(--mint-shadow);
+}
+
+.crochet-9-title h1,
+.crochet-9-title h3{
+    line-height: 1.2;
+}
+
+.glossary-container{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(900px, calc(100% - 32px));
+    gap: clamp(24px, 4vw, 48px);
+}
+
+.glossary-container .content-desc{
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 800px;
+    padding: 0 clamp(20px, 5vw, 48px);
+}
+
+.crochet-video-placeholder{
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: min(100%, 210px);
+    aspect-ratio: 9 / 16;
+    margin: 0 auto;
+    border: 2px dashed currentColor;
+    border-radius: 16px;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+    text-shadow: none;
+}
+
+@media (max-width: 760px){
+    .glossary-container{
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+}
+
+.project-copy{
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.project-copy h2{
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+    line-height: 1.2;
+}
+
+.project-copy h3{
+    margin: 1.2rem 0 0.45rem;
+    font-family: "Archivo Black", sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.3;
+}
+
+.project-copy p,
+.project-copy li{
+    line-height: 1.6;
+}
+
+.project-copy ul{
+    margin: 0.4rem 0 1rem;
+    padding-left: 1.25rem;
+}
+
+.project-copy li{
+    margin-bottom: 0.35rem;
+}
+
+.project-text-container{
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.project-text-container .content-desc{
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 950px;
+    padding: 0 clamp(20px, 5vw, 48px);
+}
+
+.project-video-container{
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.project-video-container .crochet-video-anchor{
+    width: min(100%, 720px);
+}
+
+.project-video-container .lesson-video-thumbnail{
+    aspect-ratio: 16 / 9;
+}
+
+.content-title img.project-result-image{
+    box-sizing: border-box;
+    display: block;
+    width: min(100%, 360px);
+    height: auto;
+    margin: 0 auto;
+    padding: 0;
+    border-radius: 24px;
+    box-shadow: 0 8px 20px rgba(27, 19, 1, 0.18);
+}
+
