@@ -19,6 +19,18 @@ body{
     margin: 0;
 }
 
+img,
+video,
+iframe{
+    max-width: 100%;
+}
+
+pre,
+code{
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
 h1{
   font-family: "Archivo Black", sans-serif;
   font-weight: 400;
@@ -528,7 +540,7 @@ p, li{
 }
 
 .section-container{
-    width: min(1400px, 100%);
+    width: min(1400px, calc(100% - 32px));
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 80px;
@@ -536,6 +548,14 @@ p, li{
     justify-items: center;
     justify-content: center;
     margin: 0 auto;
+}
+
+.section-container > *{
+    min-width: 0;
+}
+
+.section-container > .content-desc{
+    box-sizing: border-box;
 }
 
 .content-title{
@@ -584,6 +604,7 @@ p, li{
 
 
 .scroll{
+    box-sizing: border-box;
     margin: 20px auto;
     padding: 15px;
     width: 90%;
@@ -648,6 +669,14 @@ p, li{
     border-radius: 20px;
     background-color: rgba(255, 255, 255, 0.08);
     box-sizing: border-box;
+}
+
+.index-video-player{
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    object-fit: contain;
 }
 
 .index-profile-section{
@@ -929,7 +958,8 @@ p, li{
 
 .crochet-video-anchor{
     display: block;
-    width: min(100%, 210px);
+    width: min(100%, 720px);
+    aspect-ratio: 16 / 9;
     margin: 0 auto;
     position: relative;
     overflow: hidden;
@@ -978,7 +1008,12 @@ p, li{
 }
 
 .crochet-video-anchor .lesson-video-thumbnail{
-    aspect-ratio: 9 / 16;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border-radius: inherit;
+    aspect-ratio: 16 / 9;
 }
 
 .crochet-video-anchor::before,
@@ -1125,6 +1160,13 @@ p, li{
 .roadmap-page-title .pink,
 .roadmap-page-title .mint{
     text-align: center;
+}
+
+.roadmap-page-title .hobby-title{
+    max-width: 100%;
+    margin: clamp(1.25rem, 4vw, 2.5rem) 1rem;
+    font-size: clamp(3rem, 12vw, 7.5rem);
+    overflow-wrap: anywhere;
 }
 
 .hobby-title{
@@ -1439,20 +1481,76 @@ p, li{
 }
 
 @media (max-width: 600px){
-    .roadmap-table th,
-    .roadmap-table td{
-        padding: 0.9rem 0.5rem;
+    .roadmap-table,
+    .roadmap-table tbody{
+        display: block;
+        width: 100%;
+    }
+
+    .roadmap-table thead{
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .roadmap-table tbody tr{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem 1rem;
+        margin-bottom: 0.75rem;
+        padding: 0.9rem;
+        border: 1px solid rgba(39, 68, 103, 0.18);
+        border-radius: 0.75rem;
     }
 
     .roadmap-table tbody th{
-        width: 8rem;
-        padding-left: 2rem;
-        background-position: 0.7rem 0;
+        grid-column: 1 / -1;
+        width: auto;
+        padding: 0.2rem 0 0.4rem 1.5rem;
+        background: none;
+        text-align: left;
         white-space: normal;
     }
 
     .roadmap-table tbody th::before{
-        left: 0.2rem;
+        left: 0;
+    }
+
+    .roadmap-table tbody td{
+        min-width: 0;
+        padding: 0.25rem 0;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    .roadmap-table tbody td::before{
+        display: block;
+        margin-bottom: 0.2rem;
+        color: var(--muted);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .roadmap-table tbody td:nth-child(2)::before{
+        content: "Learning topic";
+    }
+
+    .roadmap-table tbody td:nth-child(3)::before{
+        content: "Subtopics";
+    }
+}
+
+@media (max-width: 480px){
+    .roadmap-table tbody tr{
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
@@ -1584,6 +1682,10 @@ p, li{
 
 .project-copy li{
     margin-bottom: 0.35rem;
+}
+
+.crochet-pattern-list li{
+    text-align: justify;
 }
 
 .project-text-container{
