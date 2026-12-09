@@ -171,7 +171,7 @@ p, li{
         grid-column: 1;
         grid-row: 1;
         justify-self: start;
-        width: 20px;
+        width: clamp(36px, 10vw, 45px);
     }
 
     .start-button{
