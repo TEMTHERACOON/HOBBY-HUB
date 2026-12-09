@@ -382,28 +382,32 @@ p, li{
 @media (max-width: 760px){
   .home-gallery{
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto repeat(3, clamp(120px, 38vw, 220px));
+    grid-template-rows: auto auto repeat(3, clamp(120px, 38vw, 220px));
     row-gap: clamp(4px, 1vw, 8px);
     grid-template-areas:
-      "title1 title2"
+      "title1 title1"
+      "title2 title2"
       "origami sculpt"
       "embroidery guitar"
       "crochet crochet";
   }
 
   .title_1{
-    justify-self: end;
+    width: 100%;
+    justify-self: center;
     text-align: center;
   }
 
   .title_2{
-    justify-self: start;
+    width: 100%;
+    justify-self: center;
     text-align: center;
   }
 
   .title-stretch{
-    font-size: clamp(44px, 12vw, 88px);
+    font-size: clamp(56px, 20vw, 120px);
     letter-spacing: -0.08em;
+    line-height: 0.8;
   }
 
   .home-gallery img{
@@ -457,16 +461,17 @@ p, li{
 
 @media (max-width: 480px){
   .home-gallery{
-    grid-template-rows: auto repeat(3, clamp(104px, 39vw, 175px));
+    grid-template-rows: auto auto repeat(3, clamp(104px, 39vw, 175px));
     grid-template-areas:
-      "title1 title2"
+      "title1 title1"
+      "title2 title2"
       "origami sculpt"
       "embroidery guitar"
       "crochet crochet";
   }
 
   .title-stretch{
-    font-size: clamp(40px, 11vw, 56px);
+    font-size: clamp(56px, 23vw, 112px);
   }
 }
 
@@ -590,6 +595,10 @@ p, li{
     text-align: left;
     padding-right: 43px;
     text-shadow: 1px 1px 2px var(--black);
+}
+
+.content-desc p{
+    text-align: justify;
 }
 
 /*WHITE SECTION*/
@@ -1118,6 +1127,18 @@ p, li{
     line-height: 60px;
 }
 
+@media (max-width: 760px){
+    .learn-btn{
+        width: clamp(130px, 38vw, 160px);
+        height: 48px;
+    }
+
+    .learn-btn a{
+        font-size: clamp(18px, 5vw, 22px);
+        line-height: 48px;
+    }
+}
+
 .hobby-section .content-title::after{
     content: none;
 }
@@ -1142,7 +1163,7 @@ p, li{
 }
 
 .white-section .content-desc p{
-    color: var(--black);
+    color: var(--yellow-text);
     text-shadow: 0.2px 0.2px 1px var(--muted);
 }
 
