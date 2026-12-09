@@ -4,6 +4,7 @@
     --pink-shadow: #ab1958;
     --yellow: #ffd268;
     --yellow-shadow: #ac6d06;
+    --yellow-text: #594100;
     --mint: #86ccca;
     --mint-shadow: #274467;
     --muted: #6a7bb4;
@@ -1054,6 +1055,12 @@ p, li{
 .yellow-section .content-desc h2,
 .yellow-section .content-desc h3{
     text-shadow: 1px 1px 2px var(--black);
+}
+
+.yellow-section .content-desc p,
+.yellow-section .content-desc li{
+    color: var(--yellow-text);
+    text-shadow: 0.2px 0.2px 1px rgba(172, 109, 6, 0.45);
 }
 
 
